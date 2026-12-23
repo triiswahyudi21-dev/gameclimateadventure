@@ -5434,47 +5434,6 @@ Aturan menjawab:
       try { loadWorldGeoAtlas(); } catch (_) {}
     });
   </script>
-  /**
- * =============================================================================
- * CLIMATE ADVENTURE — MODUL SINKRONISASI FIREBASE REALTIME DATABASE
- * =============================================================================
- * File: firebase_sync.js
- * Fungsi: Menghubungkan penyimpanan lokal (localStorage) aplikasi ke Firebase
- *         Realtime Database agar daftar siswa, progres misi, nilai kuis, dan
- *         pengaturan dapat diakses secara real-time di perangkat lain (laptop,
- *         tablet, HP Android/iOS).
- *
- * CARA MEMASANG KE index.html (PILIH SALAH SATU):
- * 1) Deploy Vercel / Hosting (disarankan):
- *    Simpan file `firebase_sync.js` di folder yang sama dengan `index.html`,
- *    lalu tambahkan 1 baris berikut tepat SEBELUM tag </body> di index.html:
- *    <script src="./firebase_sync.js"></script>
- *
- * 2) Tetap 1 File HTML Mandiri:
- *    Salin seluruh isi file ini dan tempelkan di dalam tag <script>...</script>
- *    tepat SEBELUM tag </body> di index.html.
- *
- * CATATAN KEAMANAN & ATURAN DATABASE (RULES):
- * - Modul ini otomatis melewati data video/base64, ukuran > 180 KB, status UI,
- *   sesi aktif siswa (agar login HP 2 tidak menimpa HP 1), dan menyaring field
- *   sensitif (seperti apiKey / geminiApiKey / password / token) sebelum unggah.
- * - Jika muncul pesan "Izin Ditolak (PERMISSION_DENIED)", klik badge Firebase
- *   di pojok kiri bawah aplikasi lalu salin contoh Rules ke Firebase Console.
- * =============================================================================
- */
-
-(function () {
-  'use strict';
-
-  // Mencegah inisialisasi ganda apabila file terpasang lebih dari satu kali
-  if (window.__CLIMATE_FIREBASE_LOADED__) {
-    return;
-  }
-  window.__CLIMATE_FIREBASE_LOADED__ = true;
-
-  /* ---------------------------------------------------------------------------
-   * 1. KONFIGURASI FIREBASE PROJECT (petualanganiklim - asia-southeast1)
-   * ------------------------------------------------------------------------- */
   const FIREBASE_CONFIG = {
     apiKey: "AIzaSyDcB44zw2hD9YAmU_iWiU6GBGIQunQWZyg",
     authDomain: "petualanganiklim.firebaseapp.com",
